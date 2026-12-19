@@ -576,6 +576,7 @@ module CommonModule =
             "152"
             "arrow-bar-right-open"
         ]
+        |> WithTSType "any" // not the DOM or JavaScript type of this name
 
     let Fill =
         Pattern.EnumStrings "Fill" [

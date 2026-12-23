@@ -1021,7 +1021,7 @@ module Client =
 
     // Charts exercise the whole typed surface. Each entry is
     // (heading, element id, renderer, needs sequential/WebGL startup).
-    let private chartDefs : (string * string * (unit -> HTMLElement) * bool) list = [
+    let private chartDefs : (string * string * (unit -> Promise<HTMLElement>) * bool) list = [
         "Scatter chart", "scatterchartDiv", scatterChart, false
         "ScatterGL chart", "scatterglchartDiv", scatterGLChart, true
         "Pie chart", "piechartDiv", pieChart, false

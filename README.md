@@ -68,11 +68,21 @@ let DrawScatter () =
     trace.Y <- [|10; 15; 13; 17|]
     trace.Mode <- ScatterModes.Lines_markers
 
-    Plotly.Plotly.NewPlot("scatterchartDiv", [|trace|])
+    Plotly.Plotly.NewPlot("scatterchartDiv", [|trace|]) |> ignore
 ```
 
 The first argument is the element id (or an `HTMLElement`); the layout and the
 configuration options are optional.
+
+`NewPlot`, `React`, `Relayout` and the other functions that draw return a `Promise<HTMLElement>`, which is
+resolved with the element when the chart is ready:
+
+```fsharp
+promise {
+    let! chart = Plotly.Plotly.NewPlot("scatterchartDiv", [|trace|])
+    Console.Log("Ready", chart.Id)
+}
+```
 
 ### Update an existing chart
 
@@ -80,7 +90,7 @@ configuration options are optional.
 let layout = Layout()
 layout.Title <- LayoutTitle(Text = "Updated title")
 
-Plotly.Plotly.React("scatterchartDiv", [|trace|], layout, null)
+Plotly.Plotly.React("scatterchartDiv", [|trace|], layout, null) |> ignore
 Plotly.Plotly.Relayout("scatterchartDiv", layout) |> ignore
 ```
 
@@ -97,7 +107,7 @@ scatterMap.Lon <- [|-95.0; -100.0; -105.0|]
 let mapLayout = Layout()
 mapLayout.Map <- LayoutMap(Style = "open-street-map")
 
-Plotly.Plotly.NewPlot("scattermapchartDiv", [|scatterMap|], mapLayout)
+Plotly.Plotly.NewPlot("scattermapchartDiv", [|scatterMap|], mapLayout) |> ignore
 ```
 
 ### Notes on the API

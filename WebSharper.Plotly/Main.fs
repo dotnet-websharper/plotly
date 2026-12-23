@@ -93,29 +93,33 @@ module Definition =
     let Plotly =
         Class "Plotly"
         |+> Static [
-            "newPlot" => WithTypes Types (fun t -> (T<string> + T<HTMLElement>) * !| t * !? Layout * !? Options ^-> T<HTMLElement>)
-            "newPlot" => (T<string> + T<HTMLElement>) * !| CommonModule.Trace * !? Layout * !? Options ^-> T<HTMLElement>
-            "react" => WithTypes Types (fun t -> (T<string> + T<HTMLElement>) * !|t * !?Layout * !? Options ^-> T<HTMLElement>)
-            "react" => (T<string> + T<HTMLElement>) * !| CommonModule.Trace * !?Layout * !? Options ^-> T<HTMLElement>
-            "restyle" => (T<string> + T<HTMLElement>) * T<obj> * !? (!| T<int>) ^-> T<HTMLElement>
-            "relayout" => (T<string> + T<HTMLElement>) * T<obj> ^-> T<HTMLElement>
-            "update" => (T<string> + T<HTMLElement>) * T<obj> * T<obj> * !? (!| T<int>) ^-> T<HTMLElement>
-            "validate" => !| T<obj> * Layout ^-> T<HTMLElement>
-            "makeTemplate" => T<obj> + T<HTMLElement> ^-> T<HTMLElement>
-            "validateTemplate" => (T<obj> + T<HTMLElement>) * T<obj> ^-> T<HTMLElement>
-            "addTraces" => WithTypes Types (fun t -> (T<string> + T<HTMLElement>) * !| t ^-> T<HTMLElement>)
-            "addTraces" => (T<string> + T<HTMLElement>) * !| CommonModule.Trace ^-> T<HTMLElement>
-            "deleteTraces" => (T<string> + T<HTMLElement>) * (T<int> + !| T<int>) ^-> T<HTMLElement>
-            "moveTraces" => (T<string> + T<HTMLElement>) * (T<int> + !| T<int>) * !? (T<int> + !| T<int>) ^-> T<HTMLElement>
-            "extendTraces" => WithTypes Types (fun t -> (T<string> + T<HTMLElement>) * t * !| T<int> * !? T<int> ^-> T<HTMLElement>)
-            "extendTraces" => (T<string> + T<HTMLElement>) * !| CommonModule.Trace * !| T<int> * !? T<int> ^-> T<HTMLElement>
-            "prependTraces" => WithTypes Types (fun t -> (T<string> + T<HTMLElement>) * t * !| T<int> * !? T<int> ^-> T<HTMLElement>)
-            "prependTraces" => (T<string> + T<HTMLElement>) * !| CommonModule.Trace * !| T<int> * !? T<int> ^-> T<HTMLElement>
-            "addFrames" => (T<string> + T<HTMLElement>) * T<obj> ^-> T<HTMLElement>
-            "animate" => (T<string> + T<HTMLElement>) * T<obj> ^-> T<HTMLElement>
-            "purge" => (T<string> + T<HTMLElement>) ^-> T<HTMLElement>
-            "toImage" => (T<string> + T<HTMLElement>) * T<obj> ^-> T<HTMLElement>
-            "downloadImage" => (T<string> + T<HTMLElement>) * T<obj> ^-> T<HTMLElement>
+            "newPlot" => WithTypes Types (fun t -> (T<string> + T<HTMLElement>) * !| t * !? Layout * !? Options ^-> T<Promise<HTMLElement>>)
+            "newPlot" => (T<string> + T<HTMLElement>) * !| CommonModule.Trace * !? Layout * !? Options ^-> T<Promise<HTMLElement>>
+            "react" => WithTypes Types (fun t -> (T<string> + T<HTMLElement>) * !|t * !?Layout * !? Options ^-> T<Promise<HTMLElement>>)
+            "react" => (T<string> + T<HTMLElement>) * !| CommonModule.Trace * !?Layout * !? Options ^-> T<Promise<HTMLElement>>
+            "restyle" => (T<string> + T<HTMLElement>) * T<obj> * !? (!| T<int>) ^-> T<Promise<HTMLElement>>
+            "relayout" => (T<string> + T<HTMLElement>) * T<obj> ^-> T<Promise<HTMLElement>>
+            "update" => (T<string> + T<HTMLElement>) * T<obj> * T<obj> * !? (!| T<int>) ^-> T<Promise<HTMLElement>>
+            // undefined when there is nothing to report
+            "validate" => !| T<obj> * Layout ^-> !| T<obj>
+            "makeTemplate" => T<obj> + T<HTMLElement> ^-> T<obj>
+            "validateTemplate" => (T<obj> + T<HTMLElement>) * T<obj> ^-> !| T<obj>
+            "addTraces" => WithTypes Types (fun t -> (T<string> + T<HTMLElement>) * !| t ^-> T<Promise<HTMLElement>>)
+            "addTraces" => (T<string> + T<HTMLElement>) * !| CommonModule.Trace ^-> T<Promise<HTMLElement>>
+            "deleteTraces" => (T<string> + T<HTMLElement>) * (T<int> + !| T<int>) ^-> T<Promise<HTMLElement>>
+            "moveTraces" => (T<string> + T<HTMLElement>) * (T<int> + !| T<int>) * !? (T<int> + !| T<int>) ^-> T<Promise<HTMLElement>>
+            "extendTraces" => WithTypes Types (fun t -> (T<string> + T<HTMLElement>) * t * !| T<int> * !? T<int> ^-> T<Promise<HTMLElement>>)
+            "extendTraces" => (T<string> + T<HTMLElement>) * !| CommonModule.Trace * !| T<int> * !? T<int> ^-> T<Promise<HTMLElement>>
+            "prependTraces" => WithTypes Types (fun t -> (T<string> + T<HTMLElement>) * t * !| T<int> * !? T<int> ^-> T<Promise<HTMLElement>>)
+            "prependTraces" => (T<string> + T<HTMLElement>) * !| CommonModule.Trace * !| T<int> * !? T<int> ^-> T<Promise<HTMLElement>>
+            "addFrames" => (T<string> + T<HTMLElement>) * T<obj> ^-> T<Promise<unit>>
+            "animate" => (T<string> + T<HTMLElement>) * T<obj> ^-> T<Promise<unit>>
+            // returns the element, but not in the typings of plotly.js
+            "purge" => (T<string> + T<HTMLElement>)?graphDiv ^-> T<HTMLElement>
+            |> ImportDefault "plotly.js-dist-min"
+            |> WithInline "$import.purge($graphDiv) as any"
+            "toImage" => (T<string> + T<HTMLElement>) * T<obj> ^-> T<Promise<string>>
+            "downloadImage" => (T<string> + T<HTMLElement>) * T<obj> ^-> T<Promise<string>>
         ]
         |> ImportDefault "plotly.js-dist-min"
 
